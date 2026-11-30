@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f5f5f3">
 <title>일주일 식탁</title>
 <style>
 :root {
@@ -154,6 +154,125 @@ dialog::backdrop { background: #16141372; }
   .control { min-width: 32px; padding-inline: 6px; }
   .chip { padding-inline: 5px; }
 }
+/* Dashboard */
+:root {
+  --canvas: #f5f5f3;
+  --ink: #1e1c1b;
+  --line: #ebe9e6;
+}
+body { background: var(--canvas); }
+.container { width: min(1096px, calc(100% - 48px)); }
+.masthead { min-height: 60px; }
+.app-brand { gap: 9px; font-size: .98rem; }
+.app-icon { width: 32px; height: 32px; border-radius: 10px; }
+.app-nav a { min-height: 36px; }
+.app-nav a[aria-current="location"] { color: var(--red-dark); background: var(--soft); }
+#home { padding-top: clamp(18px, 3vw, 31px); }
+.page-heading { margin-bottom: 16px; }
+h1 { font-size: clamp(1.95rem, 4vw, 2.85rem); letter-spacing: -.065em; }
+.workspace { gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(270px, 326px); }
+.planner { display: grid; gap: 13px; }
+.plan-header, .plan-body, .summary-panel {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.plan-header { padding: 10px 14px 12px; }
+.toolbar { min-height: 36px; }
+.range { color: var(--ink); }
+.control { background: #f5f4f2; }
+.week { background: transparent; padding: 0; margin-top: 7px; gap: 5px; }
+.day { min-height: 54px; border-radius: 9px; }
+.day:hover { background: var(--paper); }
+.day[aria-pressed="true"] { background: var(--soft); color: var(--red-dark); }
+.day[aria-pressed="true"] span:first-child { color: var(--red-dark); }
+.day[data-filled="true"][aria-pressed="true"] i { background: var(--red); }
+.day[aria-pressed="true"] span:first-child { font-weight: 770; }
+.day[aria-pressed="true"] b { font-weight: 850; }
+.day[data-today="true"]:not([aria-pressed="true"]) b { color: var(--ink); }
+.day[data-today="true"]:not([aria-pressed="true"]) span:first-child { color: var(--red-dark); }
+.day-focus {
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  min-height: 184px;
+  background: #241d1c;
+  color: white;
+  border-radius: 16px;
+  padding: clamp(16px, 3.2vw, 24px);
+}
+.feature-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 57%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 59% 53%;
+  mask-image: linear-gradient(to right, transparent, black 28%);
+}
+.focus-copy { width: min(61%, 285px); }
+.focus-date { font-size: .79rem; font-weight: 650; color: #e0d4d0; }
+.focus-title { font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.18; letter-spacing: -.06em; margin: 3px 0 9px; }
+.meal-progress { display: flex; align-items: center; gap: 7px; font-size: .76rem; font-weight: 700; color: #f1e9e6; }
+.meal-progress i { width: 10px; height: 4px; border-radius: 8px; background: #756764; display: inline-block; }
+.meal-progress i.filled { background: #f57d70; }
+.progress-marks { display: flex; gap: 3px; }
+.quick-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 13px;
+  padding: 6px 10px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  color: #241d1c;
+  font-size: .82rem;
+  font-weight: 800;
+}
+.quick-add:hover { background: #fce5df; }
+.day-focus :focus-visible { outline-color: white; }
+.quick-add .icon { width: 15px; height: 15px; color: var(--red-dark); }
+.plan-body { margin-top: 0; padding: 12px 14px 3px; }
+.plan-body > h2 { margin-bottom: 3px; }
+.meal { padding: 9px 0; }
+.meal:last-child { border-bottom: 0; }
+.meal-symbol { width: 34px; height: 34px; border-radius: 9px; color: #514744; background: #f4f1ef; }
+.meal-symbol.lunch { color: var(--red-dark); background: var(--soft); }
+.add { color: var(--muted); background: transparent; min-height: 37px; }
+.add:hover { color: var(--red-dark); background: var(--soft); }
+.summary-panel { padding: 16px; }
+.heading-with-icon { gap: 8px; }
+.heading-with-icon .icon { box-sizing: content-box; padding: 7px; border-radius: 9px; background: var(--soft); }
+.segment { background: #f3f2f0; margin: 12px 0; }
+.segment button[aria-pressed="true"] { box-shadow: 0 1px 3px #1813111b; color: var(--red-dark); }
+#summary { padding: 10px 10px 12px; background: #faf9f7; border-radius: 11px; }
+.summary-range { font-size: .79rem; }
+.total b { font-size: clamp(2.6rem, 5vw, 3.6rem); }
+.note { margin-top: 11px; border-top-color: var(--line); }
+.footer { padding-top: 11px; }
+#quick-meal { margin: 0 0 8px; }
+#quick-meal select { width: min(210px, 100%); }
+@media (max-width: 740px) {
+  .container { width: calc(100% - 28px); }
+  .masthead { min-height: 51px; }
+  .workspace { grid-template-columns: 1fr; gap: 13px; }
+  .app-nav { padding-bottom: max(3px, env(safe-area-inset-bottom)); }
+  .plan-body { margin-top: 0; }
+  .footer { padding-bottom: 76px; }
+}
+@media (max-width: 390px) {
+  .container { width: calc(100% - 24px); }
+  .plan-header, .plan-body { padding-inline: 11px; }
+  .week { gap: 3px; }
+  .day-focus { min-height: 163px; }
+  .focus-copy { width: 65%; }
+  .feature-photo { width: 58%; }
+}
 </style>
 </head>
 <body>
@@ -175,7 +294,7 @@ dialog::backdrop { background: #16141372; }
   <div class="masthead container">
     <a class="app-brand" href="#home"><span class="app-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-cutlery"/></svg></span>일주일 식탁</a>
     <nav class="app-nav" aria-label="빠른 이동">
-      <a href="#planner"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"/></svg>식단</a>
+      <a href="#planner" aria-current="location"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"/></svg>식단</a>
       <a href="#calories"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-flame"/></svg>칼로리</a>
     </nav>
   </div>
@@ -195,8 +314,20 @@ dialog::backdrop { background: #16141372; }
         </div>
         <div class="week" id="week" role="group" aria-label="날짜 선택"></div>
       </div>
+      <section class="day-focus" aria-labelledby="focus-title">
+        <img class="feature-photo" src="./bibimbap-dashboard.webp" width="720" height="480" fetchpriority="high" alt="">
+        <div class="focus-copy">
+          <p class="focus-date" id="selected-title"></p>
+          <h2 class="focus-title" id="focus-title">오늘의 식단</h2>
+          <div class="meal-progress">
+            <span class="progress-marks" id="progress-marks" aria-hidden="true"></span>
+            <span id="progress-label"></span>
+          </div>
+          <button class="quick-add" type="button" id="quick-add"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>음식 추가</button>
+        </div>
+      </section>
       <div class="plan-body">
-        <h2 class="selected-title" id="selected-title"></h2>
+        <h2>끼니별 메뉴</h2>
         <div id="meals"></div>
         <div id="notice" role="status"></div>
       </div>
@@ -220,6 +351,12 @@ dialog::backdrop { background: #16141372; }
       <div><h2 id="editor-title">음식 검색</h2><small id="editor-date"></small></div>
       <button class="control" type="button" id="close" aria-label="닫기"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button>
     </div>
+    <label class="field" id="quick-meal" hidden>담을 끼니
+      <select id="quick-meal-input" required disabled>
+        <option value="">끼니 선택</option>
+        <option value="breakfast">아침</option><option value="lunch">점심</option><option value="dinner">저녁</option>
+      </select>
+    </label>
     <label class="search-label">음식 이름
       <span class="search-field"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"/></svg><input id="food-query" type="search" placeholder="예: 김치찌개, 우동, 짜장면" autocomplete="off" maxlength="80" autofocus></span>
     </label>
@@ -387,6 +524,10 @@ function renderPlan() {
   const meals = byId('meals');
   meals.replaceChildren();
   const items = dayRecords(key);
+  const filledMeals = new Set(items.map(item => item.meal));
+  byId('focus-title').textContent = key === current ? '오늘의 식단' : '선택한 날의 식단';
+  byId('progress-label').textContent = filledMeals.size + ' / 3끼 기록';
+  byId('progress-marks').replaceChildren(...Object.keys(mealNames).map(meal => make('i', filledMeals.has(meal) ? 'filled' : '')));
   for (const [meal, label] of Object.entries(mealNames)) {
     const mealItems = items.filter(item => item.meal === meal);
     const section = make('section', 'meal');
@@ -494,6 +635,7 @@ function selectDate(date) {
 }
 
 const queryInput = byId('food-query');
+const quickMeal = byId('quick-meal-input');
 const amountInput = byId('amount');
 const kindInput = byId('meal-kind');
 const results = byId('results');
@@ -615,7 +757,7 @@ function selectFood(food, amount, mealKind = food.kind) {
 
 function refreshEstimate() {
   const ready = chosen && amountInput.value && amountInput.validity.valid;
-  byId('save-menu').disabled = !ready;
+  byId('save-menu').disabled = !ready || !editing.meal;
   byId('form-total').textContent = ready
     ? '담을 양 기준 ' + number(energy(chosen.kcal, amountInput.valueAsNumber / chosen.basisAmount)) + ' kcal'
     : '';
@@ -626,12 +768,15 @@ function openEditor(meal, origin, item) {
   editing = { meal, date: dateKey(selected), id: item?.id };
   chosen = undefined;
   searchKind = 'all';
+  byId('quick-meal').hidden = Boolean(meal);
+  quickMeal.disabled = Boolean(meal);
+  quickMeal.value = meal;
   queryInput.value = '';
   amountInput.disabled = true;
   kindInput.disabled = true;
   byId('selection').hidden = true;
   byId('editor-title').textContent = item ? '식단 메뉴 수정' : '음식 검색';
-  byId('editor-date').textContent = dayLabel(selected) + ' · ' + mealNames[meal];
+  updateEditorDate();
   byId('save-menu').textContent = item ? '변경사항 저장' : '식단에 담기';
   byId('remove').hidden = !item;
   byId('remove').textContent = '메뉴 삭제';
@@ -651,7 +796,7 @@ function openEditor(meal, origin, item) {
 
 function saveFromEditor(event) {
   event.preventDefault();
-  if (!chosen || !amountInput.validity.valid) return;
+  if (!editing.meal || !chosen || !amountInput.validity.valid) return;
   const amount = amountInput.valueAsNumber;
   save({
     ...editing, id: editing.id ?? crypto.randomUUID(), kind: kindInput.value,
@@ -660,6 +805,17 @@ function saveFromEditor(event) {
   });
 }
 
+function updateEditorDate() {
+  const mealName = mealNames[editing.meal];
+  byId('editor-date').textContent = dayLabel(selected) + (mealName ? ' · ' + mealName : '');
+}
+
+byId('quick-add').addEventListener('click', event => openEditor('', event.currentTarget));
+quickMeal.addEventListener('change', () => {
+  editing.meal = quickMeal.value;
+  updateEditorDate();
+  refreshEstimate();
+});
 queryInput.addEventListener('input', renderSearch);
 queryInput.addEventListener('keydown', event => {
   if (event.key === 'Enter' && !event.isComposing) {
@@ -707,6 +863,14 @@ function save(item) {
 byId('prev').addEventListener('click', () => selectDate(plusDays(selected, -7)));
 byId('next').addEventListener('click', () => selectDate(plusDays(selected, 7)));
 byId('today').addEventListener('click', () => selectDate(new Date()));
+function updateNavigation() {
+  const active = location.hash === '#calories' ? '#calories' : '#planner';
+  for (const link of document.querySelectorAll('.app-nav a')) {
+    if (link.hash === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', updateNavigation);
 byId('periods').addEventListener('click', event => {
   const button = event.target.closest('[data-period]');
   if (!button) return;
@@ -750,6 +914,7 @@ try {
 }
 renderPlan();
 renderSummary();
+updateNavigation();
 </script>
 </body>
 </html>
