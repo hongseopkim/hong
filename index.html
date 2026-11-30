@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf7f4">
+<meta name="theme-color" content="#faf6f1">
 <title>일주일 식탁</title>
 <style>
 :root {
@@ -32,8 +32,6 @@ h1, h2, h3 { text-wrap: balance; }
 small, .muted { color: var(--muted); }
 .top { border-top: 5px solid var(--red); border-bottom: 1px solid var(--line); background: var(--surface); }
 .masthead { display: flex; align-items: center; gap: 10px; min-height: 56px; font-weight: 820; letter-spacing: -.045em; }
-.plate { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border: 2px solid var(--red); border-radius: 50%; }
-.plate::after { content: ""; width: 10px; height: 10px; border: 1px solid var(--red); border-radius: 50%; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; gap: 24px; margin-top: clamp(24px, 5vw, 54px); }
 .planner, .summary-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; min-width: 0; }
 .planner { overflow: clip; }
@@ -124,20 +122,138 @@ dialog::backdrop { background: #22222180; }
   .controls { gap: 3px; }
   .control { min-width: 32px; padding-inline: 7px; }
 }
+/* Home and meal controls */
+:root {
+  --ink: #25201e;
+  --muted: #625854;
+  --line: #ebe2dd;
+  --paper: #faf6f1;
+  --soft: #fcebe6;
+}
+.container { width: min(1110px, calc(100% - 44px)); }
+.top { border-top-width: 0; position: sticky; top: 0; z-index: 2; }
+.masthead { justify-content: space-between; min-height: 58px; }
+.app-brand, .app-nav, .heading-with-icon { display: flex; align-items: center; gap: 9px; }
+.app-brand, .app-nav a { text-decoration: none; color: var(--ink); }
+.app-brand { font-size: 1.1rem; }
+.app-nav { gap: 3px; }
+.app-nav a { display: inline-flex; align-items: center; gap: 5px; padding: 7px 8px; border-radius: 8px; font-size: .84rem; color: var(--muted); }
+.app-nav a:hover { color: var(--red-dark); background: var(--soft); }
+.icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.app-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: none; border-radius: 10px; background: var(--red); color: #fff; }
+.app-icon .icon { width: 20px; height: 20px; }
+.cuisine-shelf { display: grid; align-items: center; grid-template-columns: minmax(215px, .75fr) minmax(0, 1.55fr); gap: clamp(14px, 3vw, 32px); padding: clamp(15px, 2.5vw, 24px); margin-top: clamp(15px, 3vw, 25px); background: #f7e9df; border: 1px solid #ecddd3; border-radius: 22px; }
+.cuisine-copy .range { margin: 0 0 4px; color: #704f43; font-weight: 700; }
+.cuisine-copy h1 { font-size: clamp(1.75rem, 4vw, 3.15rem); }
+.cuisine-copy p:last-child { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+.cuisine-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cuisine-button { display: flex; align-items: flex-end; min-height: clamp(106px, 14vw, 156px); position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 11px; padding: 0; text-align: left; color: #fff; background: #805f4d; }
+.cuisine-photo { position: absolute; z-index: -1; inset: 0; background-image: url("./food-table.webp"); background-repeat: no-repeat; background-size: 300% auto; background-position: var(--photo-position) center; }
+.cuisine-button[data-cuisine="ko"] { --photo-position: 0%; }
+.cuisine-button[data-cuisine="jp"] { --photo-position: 50%; }
+.cuisine-button[data-cuisine="zh"] { --photo-position: 100%; }
+.cuisine-caption { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 20px 9px 7px; font-size: .9rem; font-weight: 800; text-shadow: 0 1px 3px #2a140c; background: linear-gradient(transparent, #24150ee8 84%); }
+.cuisine-caption .icon { width: 14px; height: 14px; }
+.cuisine-button:hover .cuisine-photo { transform: scale(1.05); }
+.cuisine-button:hover .cuisine-caption { background: linear-gradient(transparent, #4b2119ed 84%); }
+@media (prefers-reduced-motion: no-preference) { .cuisine-photo { transition: transform .25s ease; } }
+.workspace { margin-top: clamp(13px, 2vw, 22px); }
+.planner, .summary-panel { box-shadow: 0 4px 14px #5936270a; }
+#planner, #calories { scroll-margin-top: 72px; }
+#plan-heading { font-size: 1.25rem; }
+.controls .control { display: inline-grid; place-items: center; }
+.controls .icon { width: 15px; height: 15px; }
+.week { gap: 6px; margin-top: 14px; }
+.day { background: #fbf8f5; }
+.meal { padding: 9px 11px; background: #fffcfa; }
+.meal-head > .meal-info { align-items: center; }
+.meal-copy { display: grid; align-content: center; }
+.meal-symbol, .panel-symbol { width: 35px; height: 35px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--soft); color: var(--red-dark); }
+.meal-symbol.breakfast { background: #fff0d9; color: #845125; }
+.meal-symbol.dinner { background: #f0eaf2; color: #6e4f74; }
+.add { display: inline-flex; align-items: center; justify-content: center; gap: 3px; background: #fff; white-space: nowrap; }
+.add .icon { width: 13px; height: 13px; }
+.summary-panel .total { margin: 2px 0; }
+.summary-panel #summary { border-radius: 12px; background: #fdf5f1; padding: 12px; }
+.summary-panel #summary:has(.breakdown) { background: #fdf8f5; }
+.search-label .search-field { position: relative; display: block; }
+.search-label .search-field .icon { position: absolute; top: 50%; left: 11px; transform: translateY(-50%); color: var(--muted); pointer-events: none; width: 16px; height: 16px; }
+.search-label .search-field input { padding-inline-start: 35px; }
+#quick-meal { margin-bottom: 9px; }
+#quick-meal select { max-width: 180px; }
+@media (max-width: 760px) {
+  .cuisine-shelf { grid-template-columns: 1fr; gap: 10px; }
+  .cuisine-button { min-height: clamp(94px, 19vw, 140px); }
+}
+@media (max-width: 430px) {
+  .container { width: calc(100% - 22px); }
+  .masthead { min-height: 52px; }
+  .app-nav a { padding-inline: 5px; }
+  .app-nav .icon { width: 15px; height: 15px; }
+  .cuisine-shelf { border-radius: 16px; padding: 12px; }
+  .cuisine-button { min-height: 92px; }
+  .cuisine-caption { padding-inline: 6px; }
+  .cuisine-caption .icon { width: 13px; }
+  .week { gap: 3px; }
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="masthead container"><span class="plate" aria-hidden="true"></span> 일주일 식탁</div></header>
-<main class="container">
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-cutlery" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M19 3c-2.4 0-4 2.3-4 5v4h4M19 3v18"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+  <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3-1.5-5.4-4-7-.1 2.3-1.1 3.2-2 3.6C13 8 11.8 5.3 9 2c.2 3.1-.7 5.1-2.3 7.3A9.5 9.5 0 0 0 5 15c0 4 3 7 7 7Z"/><path d="M10 18c0-1.5 1-2.8 2-3.6 1 .8 2 2.1 2 3.6"/></symbol>
+  <symbol id="icon-sunrise" viewBox="0 0 24 24"><path d="M3 18h18M6 15a6 6 0 0 1 12 0M12 3v3M4 8l2 2m14-2-2 2M6 22h12"/></symbol>
+  <symbol id="icon-bowl" viewBox="0 0 24 24"><path d="M3 12h18c-.5 4.4-3.8 8-9 8s-8.5-3.6-9-8Zm6 8v1h6v-1M8 9c-1-1-.8-2 .2-3 .8-.8 1-1.5.2-2.6M13 9c-1-1-.8-2 .2-3 .8-.8 1-1.5.2-2.6"/></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.7 15.4A8.6 8.6 0 0 1 8.5 3.3a9 9 0 1 0 12.2 12.1ZM18 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="masthead container">
+    <a class="app-brand" href="#home"><span class="app-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-cutlery"/></svg></span>일주일 식탁</a>
+    <nav class="app-nav" aria-label="빠른 이동">
+      <a href="#planner"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"/></svg>식단</a>
+      <a href="#calories"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-flame"/></svg>칼로리</a>
+    </nav>
+  </div>
+</header>
+<main id="home" class="container">
+  <section class="cuisine-shelf" aria-labelledby="home-heading">
+    <div class="cuisine-copy">
+      <p class="range" id="week-range"></p>
+      <h1 id="home-heading">일주일 식탁</h1>
+      <p>한식·일식·중식에서 골라 끼니에 담아요.</p>
+    </div>
+    <div class="cuisine-buttons" id="photo-search" role="group" aria-label="음식 종류별 검색">
+      <button class="cuisine-button" type="button" data-cuisine="ko" aria-label="한식 음식 검색">
+        <span class="cuisine-photo" aria-hidden="true"></span>
+        <span class="cuisine-caption">한식<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
+      </button>
+      <button class="cuisine-button" type="button" data-cuisine="jp" aria-label="일식 음식 검색">
+        <span class="cuisine-photo" aria-hidden="true"></span>
+        <span class="cuisine-caption">일식<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
+      </button>
+      <button class="cuisine-button" type="button" data-cuisine="zh" aria-label="중식 음식 검색">
+        <span class="cuisine-photo" aria-hidden="true"></span>
+        <span class="cuisine-caption">중식<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
+      </button>
+    </div>
+  </section>
   <div class="workspace">
-    <section class="planner" aria-labelledby="plan-heading">
+    <section id="planner" class="planner" aria-labelledby="plan-heading">
       <div class="plan-header">
         <div class="toolbar">
-          <div><h1 id="plan-heading">주간 식단</h1><p class="range" id="week-range"></p></div>
+          <h2 id="plan-heading">주간 식단</h2>
           <div class="controls" role="group" aria-label="주 이동">
-            <button type="button" class="control" id="prev" aria-label="이전 주">‹</button>
+            <button type="button" class="control" id="prev" aria-label="이전 주"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-left"/></svg></button>
             <button type="button" class="control" id="today">오늘</button>
-            <button type="button" class="control" id="next" aria-label="다음 주">›</button>
+            <button type="button" class="control" id="next" aria-label="다음 주"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></button>
           </div>
         </div>
         <div class="week" id="week" role="group" aria-label="날짜 선택"></div>
@@ -148,8 +264,8 @@ dialog::backdrop { background: #22222180; }
         <div id="notice" role="status"></div>
       </div>
     </section>
-    <section class="summary-panel" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">칼로리 집계</h2>
+    <section id="calories" class="summary-panel" aria-labelledby="summary-heading">
+      <div class="heading-with-icon"><span class="panel-symbol"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-flame"/></svg></span><h2 id="summary-heading">칼로리 집계</h2></div>
       <div class="segment" id="periods" role="group" aria-label="집계 기간">
         <button type="button" data-period="day" aria-pressed="true">일간</button>
         <button type="button" data-period="week" aria-pressed="false">주간</button>
@@ -165,9 +281,17 @@ dialog::backdrop { background: #22222180; }
   <form id="meal-form">
     <div class="modal-head">
       <div><h2 id="editor-title">음식 검색</h2><small id="editor-date"></small></div>
-      <button class="control" type="button" id="close" aria-label="닫기">×</button>
+      <button class="control" type="button" id="close" aria-label="닫기"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button>
     </div>
-    <label class="search-label">음식 이름 <input id="food-query" type="search" placeholder="예: 김치찌개, 우동, 짜장면" autocomplete="off" maxlength="80" autofocus></label>
+    <label class="field" id="quick-meal" hidden>담을 끼니
+      <select id="quick-meal-input" required disabled>
+        <option value="">끼니 선택</option>
+        <option value="breakfast">아침</option><option value="lunch">점심</option><option value="dinner">저녁</option>
+      </select>
+    </label>
+    <label class="search-label">음식 이름
+      <span class="search-field"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"/></svg><input id="food-query" type="search" placeholder="예: 김치찌개, 우동, 짜장면" autocomplete="off" maxlength="80" autofocus></span>
+    </label>
     <div class="chips" id="categories" role="group" aria-label="음식 검색 분류">
       <button class="chip" type="button" data-kind="all" aria-pressed="true">전체</button>
       <button class="chip" type="button" data-kind="ko" aria-pressed="false">한식</button>
@@ -217,6 +341,7 @@ function detectCuisine(name) {
 }
 
 const mealNames = { breakfast: '아침', lunch: '점심', dinner: '저녁' };
+const mealIcons = { breakfast: 'sunrise', lunch: 'bowl', dinner: 'moon' };
 const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
 const formatted = new Intl.NumberFormat('ko-KR');
 const storageKey = 'weekly-meal-planner.v1';
@@ -263,6 +388,18 @@ function make(tag, className, label) {
   node.className = className;
   if (label !== undefined) node.textContent = label;
   return node;
+}
+
+function makeIcon(name) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(namespace, 'svg');
+  const symbol = document.createElementNS(namespace, 'use');
+  icon.setAttribute('class', 'icon');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+  symbol.setAttribute('href', '#icon-' + name);
+  icon.append(symbol);
+  return icon;
 }
 
 function updatePressed(container, dataset, selectedValue) {
@@ -323,9 +460,15 @@ function renderPlan() {
     const mealItems = items.filter(item => item.meal === meal);
     const section = make('section', 'meal');
     const head = make('div', 'meal-head');
-    const caption = make('div', '');
-    caption.append(make('h3', '', label), make('small', '', mealItems.length ? number(total(mealItems)) + ' kcal' : ''));
-    const add = make('button', 'add', '+ 음식 추가');
+    const caption = make('div', 'meal-info');
+    const symbol = make('span', 'meal-symbol ' + meal);
+    symbol.append(makeIcon(mealIcons[meal]));
+    const copy = make('div', 'meal-copy');
+    copy.append(make('h3', '', label));
+    if (mealItems.length) copy.append(make('small', '', number(total(mealItems)) + ' kcal'));
+    caption.append(symbol, copy);
+    const add = make('button', 'add');
+    add.append(makeIcon('plus'), make('span', '', '음식 추가'));
     add.type = 'button';
     add.dataset.meal = meal;
     add.setAttribute('aria-label', label + ' 메뉴 추가');
@@ -420,6 +563,7 @@ function selectDate(date) {
 }
 
 const queryInput = byId('food-query');
+const quickMeal = byId('quick-meal-input');
 const amountInput = byId('amount');
 const kindInput = byId('meal-kind');
 const results = byId('results');
@@ -540,23 +684,26 @@ function selectFood(food, amount, mealKind = food.kind) {
 
 function refreshEstimate() {
   const ready = chosen && amountInput.value && amountInput.validity.valid;
-  byId('save-menu').disabled = !ready;
+  byId('save-menu').disabled = !ready || !editing.meal;
   byId('form-total').textContent = ready
     ? '담을 양 기준 ' + number(energy(chosen.kcal, amountInput.valueAsNumber / chosen.basisAmount)) + ' kcal'
     : '';
 }
 
-function openEditor(meal, origin, item) {
+function openEditor(meal, origin, item, cuisine = 'all') {
   trigger = origin;
   editing = { meal, date: dateKey(selected), id: item?.id };
   chosen = undefined;
-  searchKind = 'all';
+  searchKind = cuisine;
+  byId('quick-meal').hidden = Boolean(meal);
+  quickMeal.disabled = Boolean(meal);
+  quickMeal.value = meal;
   queryInput.value = '';
   amountInput.disabled = true;
   kindInput.disabled = true;
   byId('selection').hidden = true;
   byId('editor-title').textContent = item ? '식단 메뉴 수정' : '음식 검색';
-  byId('editor-date').textContent = dayLabel(selected) + ' · ' + mealNames[meal];
+  updateEditorDate();
   byId('save-menu').textContent = item ? '변경사항 저장' : '식단에 담기';
   byId('remove').hidden = !item;
   byId('remove').textContent = '메뉴 삭제';
@@ -576,7 +723,7 @@ function openEditor(meal, origin, item) {
 
 function saveFromEditor(event) {
   event.preventDefault();
-  if (!chosen || !amountInput.validity.valid) return;
+  if (!editing.meal || !chosen || !amountInput.validity.valid) return;
   const amount = amountInput.valueAsNumber;
   save({
     ...editing, id: editing.id ?? crypto.randomUUID(), kind: kindInput.value,
@@ -585,6 +732,20 @@ function saveFromEditor(event) {
   });
 }
 
+function updateEditorDate() {
+  const mealName = mealNames[editing.meal];
+  byId('editor-date').textContent = dayLabel(selected) + (mealName ? ' · ' + mealName : '');
+}
+
+byId('photo-search').addEventListener('click', event => {
+  const button = event.target.closest('[data-cuisine]');
+  if (button) openEditor('', button, null, button.dataset.cuisine);
+});
+quickMeal.addEventListener('change', () => {
+  editing.meal = quickMeal.value;
+  updateEditorDate();
+  refreshEstimate();
+});
 queryInput.addEventListener('input', renderSearch);
 queryInput.addEventListener('keydown', event => {
   if (event.key === 'Enter' && !event.isComposing) {
@@ -620,6 +781,7 @@ function save(item) {
     return;
   }
   const meal = editing.meal;
+  trigger = null;
   editor.close();
   renderPlan();
   renderSummary();
