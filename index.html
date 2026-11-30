@@ -3,162 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f6f5">
+<meta name="theme-color" content="#faf7f4">
 <title>일주일 식탁</title>
 <style>
 :root {
   color-scheme: light;
-  --paper: #f7f6f5;
-  --surface: #fff;
+  --red: #da291c;
+  --red-dark: #a82016;
   --ink: #222221;
-  --muted: #595453;
-  --line: #e5dfdd;
-  --accent: #da291c;
-  --soft: #fdefed;
-  --accent-dark: #a82016;
-  --tray-line: #e8a09a;
-  --ko: #a82016;
-  --jp: #524c4b;
-  --zh: #514341;
-  font: 15px/1.6 "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+  --muted: #615a58;
+  --line: #e8e0dd;
+  --paper: #faf7f4;
+  --surface: #fff;
+  --soft: #fdf0ed;
+  font: 15px/1.55 "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
   word-break: keep-all;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
-main, .masthead, .footer { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
 button, input, select { font: inherit; }
 button { color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid #a82016; outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 3px solid var(--red-dark); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
 small, .muted { color: var(--muted); }
-.masthead, .toolbar, .meal-head, .modal-head, .form-actions {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-}
-.masthead { min-height: 66px; }
-.brand { display: flex; gap: 9px; align-items: center; font-weight: 800; }
-.brand i { width: 19px; aspect-ratio: 1; border: 1.5px solid var(--accent); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--accent); }
-.masthead small { font-size: .8rem; }
-.hero { background: var(--surface); color: var(--accent); border: 1px solid var(--line); border-inline-start: 6px solid var(--accent); min-height: 215px; border-radius: 22px; position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; padding: clamp(24px, 5vw, 62px); }
-.hero h1 { font-family: "Noto Serif KR", "Noto Serif CJK KR", Batang, serif; line-height: 1.17; font-size: clamp(2.25rem, 5vw, 4.2rem); letter-spacing: -.055em; }
-.hero p { margin-top: 13px; color: var(--muted); }
-.tray { position: absolute; z-index: -1; right: 5%; top: 50%; transform: translateY(-50%) rotate(-12deg); width: 300px; height: 163px; border-radius: 29px; border: 1px solid var(--tray-line); display: grid; grid-template: 1fr 1fr / 1.4fr 1fr; padding: 12px; gap: 9px; }
-.tray i { border: 1px solid var(--tray-line); border-radius: 15px; display: grid; place-items: center; }
-.tray i:first-child { grid-row: span 2; }
-.tray i::after { content: ""; width: 46px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--tray-line); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--tray-line); background: var(--soft); }
-.tray i:first-child::after { width: 85px; }
-.workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(305px,.53fr); gap: 22px; align-items: start; margin-top: 28px; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-width: 0; }
-h2 { font-size: 1.35rem; letter-spacing: -.04em; }
-.range, .summary-range { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .87rem; }
-.controls { display: flex; gap: 6px; flex-shrink: 0; }
-.control { border: 1px solid var(--line); border-radius: 8px; min-width: 36px; min-height: 36px; background: white; }
-.control:hover, .add:hover, .chip:hover, .preset:hover { background: var(--soft); }
-.week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px; margin: 18px 0 22px; }
-.day { display: grid; justify-items: center; gap: 3px; padding: 7px 0; border: 1px solid var(--line); border-radius: 12px; background: white; font-variant-numeric: tabular-nums; }
-.day:hover { border-color: var(--accent); }
+.top { border-top: 5px solid var(--red); border-bottom: 1px solid var(--line); background: var(--surface); }
+.masthead { display: flex; align-items: center; gap: 10px; min-height: 56px; font-weight: 820; letter-spacing: -.045em; }
+.plate { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border: 2px solid var(--red); border-radius: 50%; }
+.plate::after { content: ""; width: 10px; height: 10px; border: 1px solid var(--red); border-radius: 50%; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; gap: 24px; margin-top: clamp(24px, 5vw, 54px); }
+.planner, .summary-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; min-width: 0; }
+.planner { overflow: clip; }
+.plan-header { padding: clamp(16px, 3vw, 27px); border-bottom: 1px solid var(--line); }
+.toolbar, .meal-head, .modal-head, .form-actions, .selection-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.toolbar { flex-wrap: wrap; align-items: end; }
+h1 { font-size: clamp(1.65rem, 3vw, 2.55rem); letter-spacing: -.065em; line-height: 1.17; }
+h2 { font-size: 1.26rem; letter-spacing: -.045em; }
+.range, .summary-range { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .86rem; }
+.range { margin-top: 6px; }
+.controls { display: flex; gap: 5px; }
+.control, .add { border: 1px solid var(--line); background: white; border-radius: 8px; min-height: 38px; padding: 0 10px; }
+.control { min-width: 36px; }
+.control:hover, .add:hover, .entry:hover, .food-result:hover { background: var(--soft); }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 20px; }
+.day { display: grid; justify-items: center; gap: 4px; padding: 7px 0 5px; border: 1px solid transparent; border-radius: 11px; background: var(--paper); font-variant-numeric: tabular-nums; }
+.day:hover, .day[data-today="true"] { border-color: var(--red); }
 .day span:first-child { font-size: .76rem; }
-.day b { font-size: 1.18rem; line-height: 1.35; }
-.day[data-today="true"]:not([aria-pressed="true"]) { border-color: var(--accent); }
-.day[aria-pressed="true"] { color: white; background: var(--accent); border-color: var(--accent); }
-.day i { width: 5px; height: 5px; border-radius: 50%; background: transparent; margin: 2px 0; }
-.day[data-filled="true"] i { background: var(--accent); }
-.day[data-filled="true"][aria-pressed="true"] i { background: var(--surface); }
-.selected-title { color: var(--accent); font-weight: 800; letter-spacing: -.025em; }
-.meal { border-top: 1px solid var(--line); padding: 12px 0; }
-.meal:last-child { padding-bottom: 0; }
-.meal h3 { font-size: 1rem; }
+.day b { font-size: 1.2rem; line-height: 1.25; }
+.day[aria-pressed="true"] { color: white; background: var(--red); border-color: var(--red); }
+.day i { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.day[data-filled="true"] i { background: var(--red); }
+.day[data-filled="true"][aria-pressed="true"] i { background: white; }
+.plan-body { padding: clamp(15px, 3vw, 27px); }
+.selected-title { font-size: 1.12rem; font-weight: 820; margin-bottom: 9px; }
+#meals { display: grid; gap: 8px; }
+.meal { border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; }
+.meal h3 { font-size: .99rem; }
 .meal-head > div { display: flex; align-items: baseline; gap: 8px; }
-.add { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: .83rem; }
-.meal-list { list-style: none; padding: 0; margin: 0; }
-.entry { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; border-radius: 8px; background: #f8f6f5; margin-top: 7px; padding: 8px 10px; }
-.entry:hover { background: var(--soft); }
-.entry-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.meal-head small { font-size: .77rem; }
+.add { min-height: 32px; color: var(--red-dark); font-size: .81rem; font-weight: 740; }
+.meal-list, .breakdown { list-style: none; padding: 0; margin: 0; }
+.entry { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; border: 0; border-radius: 7px; background: var(--paper); margin-top: 6px; padding: 7px 9px; }
+.entry-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 720; }
 .entry small, .badge { flex-shrink: 0; }
-.badge { border-radius: 5px; font-size: .73rem; padding: 1px 5px; font-weight: 800; }
-.badge.ko { color: var(--ko); background: var(--soft); }
-.badge.jp { color: var(--jp); background: #f0eeed; }
-.badge.zh { color: var(--zh); background: #f3e8e6; }
-.segment { display: flex; gap: 4px; background: #f4efed; padding: 4px; border-radius: 10px; margin: 15px 0; }
-.segment button { flex: 1; min-height: 34px; border: 0; border-radius: 7px; background: transparent; font-weight: 650; color: var(--muted); }
-.segment button[aria-pressed="true"] { background: white; color: var(--accent); box-shadow: 0 1px 4px #2222211f; }
-.total { color: var(--accent); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
-.total b { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.2; letter-spacing: -.06em; }
+.badge { border-radius: 4px; background: #f2eae7; color: var(--muted); font-size: .7rem; padding: 1px 5px; font-weight: 770; }
+.badge.ko { background: var(--soft); color: var(--red-dark); }
+#notice:not(:empty) { margin-top: 8px; color: var(--red-dark); font-size: .83rem; }
+.summary-panel { padding: 20px; }
+.segment { display: flex; gap: 3px; background: var(--paper); border: 1px solid var(--line); padding: 3px; border-radius: 9px; margin: 12px 0 15px; }
+.segment button { flex: 1; min-height: 34px; border: 0; border-radius: 6px; background: transparent; font-weight: 680; color: var(--muted); }
+.segment button[aria-pressed="true"] { background: white; color: var(--red-dark); box-shadow: 0 1px 4px #22222119; }
+.total { color: var(--red-dark); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; font-variant-numeric: tabular-nums; }
+.total b { font-size: clamp(2.45rem, 4vw, 3.65rem); line-height: 1.18; letter-spacing: -.07em; }
 .total span { font-weight: 700; }
-.breakdown { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
-.bar-row { display: grid; grid-template-columns: 3.75rem minmax(0,1fr) 4.8rem; gap: 8px; align-items: center; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.breakdown { margin-top: 14px; display: grid; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 4.6rem; gap: 7px; align-items: center; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-row strong { text-align: right; }
-.track { height: 7px; background: var(--soft); border-radius: 8px; overflow: hidden; }
-.track i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
-.empty { margin: 16px 0 0; color: var(--muted); font-size: .87rem; }
+.track { height: 6px; background: var(--soft); border-radius: 8px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--red); border-radius: inherit; }
+.empty { margin-top: 11px; color: var(--muted); font-size: .87rem; }
 .note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
-.note small { display: block; font-size: .78rem; }
-.footer { padding: 20px 0 30px; }
-.footer small { font-size: .8rem; }
-#notice { min-height: 1.6em; margin-top: 8px; color: var(--accent); font-size: .83rem; }
-dialog { width: min(510px, calc(100% - 28px)); max-height: calc(100dvh - 28px); color: var(--ink); border: 1px solid var(--line); border-radius: 19px; padding: 20px; box-shadow: 0 20px 70px #22222150; }
-dialog::backdrop { background: #22222191; }
+.note small, .footer small { display: block; font-size: .78rem; }
+.note a, .source-link { color: var(--red-dark); text-underline-offset: 3px; }
+.footer { padding: 14px 0 25px; }
+dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; padding: clamp(14px, 4vw, 24px); box-shadow: 0 20px 70px #22222135; }
+dialog::backdrop { background: #22222180; }
 .modal-head { margin-bottom: 12px; }
-legend { font-weight: 700; padding: 0; }
-fieldset { padding: 0; border: 0; margin: 0 0 12px; }
-.chips { display: flex; gap: 7px; margin-top: 5px; }
-.chip { border: 1px solid var(--line); background: white; border-radius: 20px; padding: 4px 13px; }
-.chip[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
-.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
-.preset { border: 1px solid var(--line); border-radius: 8px; background: white; text-align: left; padding: 5px 8px; font-size: .82rem; }
-.preset span { display: block; color: var(--muted); font-size: .75rem; }
-.field { display: grid; gap: 3px; margin-top: 8px; font-weight: 700; font-size: .88rem; }
-.field input { width: 100%; min-width: 0; border: 1px solid #9a8d89; border-radius: 8px; color: var(--ink); padding: 6px 9px; background: white; font-weight: 400; }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.form-actions { justify-content: flex-end; margin-top: 12px; }
-.primary, .danger { border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; }
-.primary { background: var(--accent); color: white; font-weight: 800; }
-.primary:hover { background: var(--accent-dark); }
-.danger { background: transparent; color: var(--ko); margin-right: auto; }
-.error { color: var(--ko); font-size: .83rem; margin-top: 4px; }
-@media (max-width: 900px) { .tray { right: 1%; opacity: .65; } }
-@media (max-width: 740px) {
-  .workspace { grid-template-columns: 1fr; margin-top: 16px; gap: 15px; }
-  .tray { width: 180px; height: 120px; right: -51px; opacity: .5; }
-  .tray i:first-child::after { width: 46px; }
-  .tray i::after { width: 25px; }
-  .hero { min-height: 155px; }
-  .hero p { max-width: 80%; }
+.search-label, .field { display: grid; gap: 4px; font-size: .86rem; font-weight: 760; }
+.search-label input, .field input, .field select { width: 100%; min-width: 0; border: 1px solid #a69b97; border-radius: 8px; color: var(--ink); padding: 7px 9px; background: white; font-weight: 400; }
+.search-label input { padding: 9px 11px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+.chip { border: 1px solid var(--line); background: white; border-radius: 20px; padding: 3px 11px; font-size: .81rem; }
+.chip[aria-pressed="true"] { background: var(--soft); color: var(--red-dark); border-color: var(--red); font-weight: 750; }
+.result-status, #form-total { font-size: .82rem; }
+.results { display: grid; gap: 4px; max-height: min(205px, 30dvh); overflow: auto; padding: 3px; margin: 4px -3px; }
+.food-result { display: flex; justify-content: space-between; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 7px; background: white; text-align: left; padding: 6px 8px; }
+.food-result strong { overflow-wrap: anywhere; font-size: .86rem; }
+.food-result span { flex-shrink: 0; color: var(--red-dark); text-align: right; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.selection { margin-top: 11px; padding: 10px; background: var(--paper); border-radius: 9px; }
+.selection-top strong { overflow-wrap: anywhere; }
+.selection-top small { text-align: right; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0 3px; }
+.form-actions { justify-content: flex-end; margin-top: 9px; }
+.primary, .danger { border: 1px solid transparent; border-radius: 8px; padding: 6px 11px; }
+.primary { background: var(--red); color: white; font-weight: 780; min-height: 38px; }
+.primary:hover:not(:disabled) { background: var(--red-dark); }
+.danger { background: transparent; color: var(--red-dark); margin-right: auto; font-size: .85rem; }
+.error { color: var(--red-dark); font-size: .82rem; margin-top: 4px; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; gap: 12px; }
 }
-@media (max-width: 445px) {
-  main, .masthead, .footer { width: calc(100% - 24px); }
-  .masthead { min-height: 54px; }
-  .panel { padding: 14px; }
-  .week { gap: 4px; }
-  .toolbar { gap: 5px; }
-  .control { min-width: 32px; }
+@media (max-width: 430px) {
+  .container { width: calc(100% - 22px); }
+  .masthead { min-height: 47px; }
+  .summary-panel { padding: 15px; }
+  .week { gap: 3px; }
+  .controls { gap: 3px; }
+  .control { min-width: 32px; padding-inline: 7px; }
 }
 </style>
 </head>
 <body>
-<header class="masthead"><div class="brand"><i aria-hidden="true"></i> 일주일 식탁</div><small>한식 · 일식 · 중식</small></header>
-<main>
-  <section class="hero" aria-labelledby="title">
-    <div class="tray" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h1 id="title">일주일 식탁</h1>
-    <p>끼니별로 메뉴를 담고, 저장한 식단의 칼로리를 확인하세요.</p>
-  </section>
+<header class="top"><div class="masthead container"><span class="plate" aria-hidden="true"></span> 일주일 식탁</div></header>
+<main class="container">
   <div class="workspace">
-    <section class="panel" aria-labelledby="plan-heading">
-      <div class="toolbar">
-        <div><h2 id="plan-heading">주간 식단</h2><p class="range" id="week-range"></p></div>
-        <div class="controls" aria-label="주 이동">
-          <button type="button" class="control" id="prev" aria-label="이전 주">‹</button>
-          <button type="button" class="control" id="today">오늘</button>
-          <button type="button" class="control" id="next" aria-label="다음 주">›</button>
+    <section class="planner" aria-labelledby="plan-heading">
+      <div class="plan-header">
+        <div class="toolbar">
+          <div><h1 id="plan-heading">주간 식단</h1><p class="range" id="week-range"></p></div>
+          <div class="controls" role="group" aria-label="주 이동">
+            <button type="button" class="control" id="prev" aria-label="이전 주">‹</button>
+            <button type="button" class="control" id="today">오늘</button>
+            <button type="button" class="control" id="next" aria-label="다음 주">›</button>
+          </div>
         </div>
+        <div class="week" id="week" role="group" aria-label="날짜 선택"></div>
       </div>
-      <div class="week" id="week" role="group" aria-label="날짜 선택"></div>
-      <h3 class="selected-title" id="selected-title"></h3>
-      <div id="meals"></div>
-      <div id="notice" role="status"></div>
+      <div class="plan-body">
+        <h2 class="selected-title" id="selected-title"></h2>
+        <div id="meals"></div>
+        <div id="notice" role="status"></div>
+      </div>
     </section>
-    <section class="panel" aria-labelledby="summary-heading">
+    <section class="summary-panel" aria-labelledby="summary-heading">
       <h2 id="summary-heading">칼로리 집계</h2>
       <div class="segment" id="periods" role="group" aria-label="집계 기간">
         <button type="button" data-period="day" aria-pressed="true">일간</button>
@@ -166,63 +156,74 @@ fieldset { padding: 0; border: 0; margin: 0 0 12px; }
         <button type="button" data-period="month" aria-pressed="false">월간</button>
       </div>
       <div id="summary" aria-live="polite"></div>
-      <p class="note"><small>저장한 식단 기준 · 기본 메뉴의 1인분 칼로리는 예시값이며, 조리법과 양에 맞춰 수정할 수 있어요.</small></p>
+      <p class="note"><small>음식별 기준량과 담은 양으로 계산합니다. 조리법에 따라 실제 열량은 달라질 수 있어요. <a href="https://www.data.go.kr/data/15100070/standard.do" target="_blank" rel="noopener">식약처 음식 데이터</a></small></p>
     </section>
   </div>
 </main>
-<footer class="footer"><small>식단은 이 브라우저에 저장돼요. 다른 브라우저나 기기와는 동기화되지 않아요.</small></footer>
+<footer class="footer container"><small>식단은 이 브라우저에 저장돼요.</small></footer>
 <dialog id="editor" aria-labelledby="editor-title">
   <form id="meal-form">
     <div class="modal-head">
-      <div><h2 id="editor-title">메뉴 추가</h2><small id="editor-date"></small></div>
+      <div><h2 id="editor-title">음식 검색</h2><small id="editor-date"></small></div>
       <button class="control" type="button" id="close" aria-label="닫기">×</button>
     </div>
-    <fieldset>
-      <legend>메뉴 종류</legend>
-      <div class="chips" id="categories">
-        <button class="chip" type="button" data-kind="ko" aria-pressed="true">한식</button>
-        <button class="chip" type="button" data-kind="jp" aria-pressed="false">일식</button>
-        <button class="chip" type="button" data-kind="zh" aria-pressed="false">중식</button>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>기본 메뉴 <small>· 1인분 예시</small></legend>
-      <div class="presets" id="presets"></div>
-    </fieldset>
-    <label class="field">메뉴 이름 <input id="name" maxlength="60" placeholder="메뉴를 선택하거나 직접 입력" required autofocus></label>
-    <div class="fields">
-      <label class="field">1인분 칼로리 (kcal) <input id="kcal" type="number" min="0" max="10000" step="1" required></label>
-      <label class="field">인분 <input id="servings" type="number" min="0.01" max="20" step="0.01" required></label>
+    <label class="search-label">음식 이름 <input id="food-query" type="search" placeholder="예: 김치찌개, 우동, 짜장면" autocomplete="off" maxlength="80" autofocus></label>
+    <div class="chips" id="categories" role="group" aria-label="음식 검색 분류">
+      <button class="chip" type="button" data-kind="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-kind="ko" aria-pressed="false">한식</button>
+      <button class="chip" type="button" data-kind="jp" aria-pressed="false">일식</button>
+      <button class="chip" type="button" data-kind="zh" aria-pressed="false">중식</button>
     </div>
-    <p id="form-total" class="muted"></p>
+    <p id="result-status" class="result-status muted" role="status"></p>
+    <button id="retry" type="button" class="control" hidden>다시 불러오기</button>
+    <div class="results" id="results" role="group" aria-label="음식 검색 결과"></div>
+    <div class="selection" id="selection" hidden>
+      <div class="selection-top"><strong id="chosen-name"></strong><small id="chosen-basis"></small></div>
+      <div class="fields">
+        <label class="field"><span id="amount-label">담을 양</span><input id="amount" type="number" inputmode="decimal" required min="0.01" max="10000" step="0.01"></label>
+        <label class="field">식단 분류 <select id="meal-kind"><option value="ko">한식</option><option value="jp">일식</option><option value="zh">중식</option></select></label>
+      </div>
+      <p id="form-total" class="muted"></p>
+    </div>
     <p id="form-error" class="error" role="alert"></p>
     <div class="form-actions">
       <button type="button" id="remove" class="danger" hidden>메뉴 삭제</button>
       <button type="button" id="cancel" class="control">취소</button>
-      <button type="submit" class="primary">저장</button>
+      <button type="submit" id="save-menu" class="primary" disabled>식단에 담기</button>
     </div>
   </form>
 </dialog>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
-const kinds = {
-  ko: { label: '한식', presets: [['비빔밥', 500], ['김치찌개', 260], ['제육볶음', 420], ['된장찌개', 180], ['불고기', 380], ['공깃밥', 300]] },
-  jp: { label: '일식', presets: [['연어덮밥', 560], ['돈카츠', 590], ['우동', 440], ['규동', 640], ['초밥 8개', 420], ['미소시루', 45]] },
-  zh: { label: '중식', presets: [['짜장면', 780], ['짬뽕', 690], ['볶음밥', 650], ['마파두부', 350], ['탕수육', 530], ['소룡포 4개', 280]] }
+const kinds = { ko: { label: '한식' }, jp: { label: '일식' }, zh: { label: '중식' } };
+const featured = {
+  ko: ['김치찌개', '비빔밥', '된장찌개', '김밥', '돼지고기볶음', '떡볶이'],
+  jp: ['우동', '돈가스', '초밥', '메밀국수', '오므라이스', '가락국수'],
+  zh: ['짜장면', '짬뽕', '탕수육', '마파두부', '깐풍기', '울면']
 };
+const originLabels = { 1: '가정식', 2: '급식', 3: '외식', 4: '가정간편식', 5: '초등 급식', 6: '중고등 급식', 7: '산업체 급식' };
+const normalizeFood = value => value.normalize('NFKC').toLowerCase().replace(/[\s_,·-]/g, '')
+  .replaceAll('자장', '짜장').replace(/돈[까카]스|돈까쓰|돈카츠/g, '돈가스')
+  .replaceAll('제육볶음', '돼지고기볶음').replaceAll('공깃밥', '쌀밥').replaceAll('공기밥', '쌀밥');
+const cuisinePatterns = {
+  jp: /우동|가락국수|초밥|스시|사시미|사케동|텐동|가츠동|카츠동|돈가스|가라아게|소바|야키|오코노미|규동|타코야키|라멘|메밀국수|오므라이스|미소된장|미소시루|일본식|일식/,
+  zh: /짜장|짬뽕|탕수|마파두부|딤섬|소룡포|샤오롱|깐풍|유린기|팔보채|양장피|깐쇼|꿔바로우|마라탕|마라샹궈|훠궈|울면|중국식|중식/
+};
+function detectCuisine(name) {
+  if (/중식|중국식/.test(name)) return 'zh';
+  if (/일식|일본식/.test(name)) return 'jp';
+  return Object.keys(cuisinePatterns).find(kind => cuisinePatterns[kind].test(name)) || 'ko';
+}
+
 const mealNames = { breakfast: '아침', lunch: '점심', dinner: '저녁' };
 const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
 const formatted = new Intl.NumberFormat('ko-KR');
 const storageKey = 'weekly-meal-planner.v1';
 const form = byId('meal-form');
 const editor = byId('editor');
-const nameInput = byId('name');
-const kcalInput = byId('kcal');
-const servingsInput = byId('servings');
 let selected = new Date();
 let period = 'day';
-let activeKind = 'ko';
 let editing;
 let trigger;
 let records = [];
@@ -275,7 +276,7 @@ function dayRecords(date) {
 }
 
 function energy(kcal, servings) {
-  return Math.round(kcal * Math.round(servings * 100) / 100);
+  return Math.round(kcal * servings + 1e-9);
 }
 
 function total(items) {
@@ -324,7 +325,7 @@ function renderPlan() {
     const head = make('div', 'meal-head');
     const caption = make('div', '');
     caption.append(make('h3', '', label), make('small', '', mealItems.length ? number(total(mealItems)) + ' kcal' : ''));
-    const add = make('button', 'add', '+ 추가');
+    const add = make('button', 'add', '+ 음식 추가');
     add.type = 'button';
     add.dataset.meal = meal;
     add.setAttribute('aria-label', label + ' 메뉴 추가');
@@ -418,48 +419,188 @@ function selectDate(date) {
   renderSummary();
 }
 
-function refreshEstimate() {
-  if (kcalInput.value && servingsInput.value && kcalInput.validity.valid && servingsInput.validity.valid) {
-    byId('form-total').textContent = '메뉴 칼로리 ' + number(energy(kcalInput.valueAsNumber, servingsInput.valueAsNumber)) + ' kcal';
-    return;
-  }
-  byId('form-total').textContent = '';
+const queryInput = byId('food-query');
+const amountInput = byId('amount');
+const kindInput = byId('meal-kind');
+const results = byId('results');
+let searchKind = 'all';
+let chosen;
+let foodCatalog;
+let foodLoad;
+let foodError = false;
+
+function parseBasis(value) {
+  const match = String(value ?? '').trim().match(/^(\d+(?:\.\d+)?)\s*(g|ml)$/i);
+  if (!match || Number(match[1]) <= 0) return null;
+  return { amount: Number(match[1]), unit: match[2].toLowerCase() === 'ml' ? 'mL' : 'g' };
 }
 
-function showPresets() {
-  updatePressed(byId('categories'), 'kind', activeKind);
-  const presets = byId('presets');
-  presets.replaceChildren();
-  for (const [name, kcal] of kinds[activeKind].presets) {
-    const button = make('button', 'preset', name);
-    button.type = 'button';
-    button.append(make('span', '', number(kcal) + ' kcal'));
-    button.addEventListener('click', () => {
-      nameInput.value = name;
-      kcalInput.value = kcal;
-      refreshEstimate();
+function rowToFood([name, kcal, basis, portion, origin]) {
+  const standard = parseBasis(basis);
+  if (!standard || !Number.isFinite(kcal) || kcal < 0) return null;
+  const reference = parseBasis(portion);
+  const term = normalizeFood(name);
+  return {
+    name: name.replaceAll('_', ' · '), kcal, term,
+    basisAmount: standard.amount,
+    unit: standard.unit,
+    referenceAmount: reference?.unit === standard.unit ? reference.amount : null,
+    kind: detectCuisine(term),
+    origin: originLabels[origin] || ''
+  };
+}
+
+function loadCatalog() {
+  if (foodLoad || foodCatalog) return;
+  foodError = false;
+  foodLoad = (async () => {
+    const response = await fetch('./food-catalog-20260929.txt');
+    if (!response.ok) throw new Error('Food catalog unavailable');
+    const bytes = Uint8Array.from(atob((await response.text()).trim()), char => char.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const rows = await new Response(stream).json();
+    foodCatalog = rows.map(rowToFood).filter(Boolean);
+    if (!foodCatalog.length) throw new Error('Food catalog empty');
+  })().catch(() => { foodError = true; }).finally(() => {
+    foodLoad = undefined;
+    if (editor.open) renderSearch();
+  });
+  renderSearch();
+}
+
+function ranking(food, term) {
+  const match = food.term === term ? 0 : food.term.startsWith(term) ? 1 : 2;
+  const source = food.origin === '외식' ? 0 : food.origin === '가정식' ? 1 : food.origin === '가정간편식' ? 2 : 3;
+  return match * 10000 + source * 500 + (food.referenceAmount ? 0 : 200) + Math.min(food.name.length, 150);
+}
+
+function findFood(term) {
+  const seen = new Set();
+  return foodCatalog
+    .filter(food => food.term.includes(term) && (searchKind === 'all' || food.kind === searchKind))
+    .sort((left, right) => ranking(left, term) - ranking(right, term))
+    .filter(food => {
+      const key = [food.term, food.origin, food.kcal, food.basisAmount, food.unit, food.referenceAmount].join('|');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
     });
-    presets.append(button);
+}
+
+function renderSearch() {
+  updatePressed(byId('categories'), 'kind', searchKind);
+  results.replaceChildren();
+  byId('retry').hidden = !foodError;
+  const status = byId('result-status');
+  if (!foodCatalog) {
+    status.textContent = foodError ? '음식 데이터를 불러오지 못했어요.' : '음식 데이터를 불러오는 중이에요.';
+    return;
   }
+
+  const term = normalizeFood(queryInput.value.trim());
+  const suggestions = searchKind === 'all' ? ['김치찌개', '우동', '짜장면', '비빔밥', '돈가스', '짬뽕'] : featured[searchKind];
+  const foods = term ? findFood(term) : suggestions.map(name => findFood(normalizeFood(name))[0]).filter(Boolean);
+  status.textContent = term
+    ? (foods.length ? '검색 결과 ' + number(foods.length) + '건' + (foods.length > 40 ? ' · 상위 40건 표시' : '') : '검색 결과가 없어요. 음식 이름을 짧게 입력해 보세요.')
+    : '자주 찾는 음식';
+
+  for (const food of foods.slice(0, 40)) {
+    const amount = food.referenceAmount ?? food.basisAmount;
+    const button = make('button', 'food-result');
+    button.type = 'button';
+    const title = make('div', '');
+    title.append(make('strong', '', food.name));
+    if (food.origin) title.append(make('small', '', ' · ' + food.origin));
+    button.append(title, make('span', '', number(energy(food.kcal, amount / food.basisAmount)) + ' kcal / ' + quantity(amount, food.unit)));
+    button.addEventListener('click', () => {
+      selectFood(food, amount);
+      amountInput.focus();
+    });
+    results.append(button);
+  }
+}
+
+function quantity(amount, unit) {
+  return number(amount) + ' ' + unit;
+}
+
+function selectFood(food, amount, mealKind = food.kind) {
+  chosen = food;
+  byId('selection').hidden = false;
+  amountInput.disabled = false;
+  amountInput.value = amount;
+  kindInput.value = mealKind;
+  kindInput.disabled = false;
+  byId('chosen-name').textContent = food.name;
+  byId('chosen-basis').textContent = number(food.kcal) + ' kcal / ' + quantity(food.basisAmount, food.unit);
+  byId('amount-label').textContent = food.unit === '인분' ? '담을 양 (인분)' : '담을 양 (' + food.unit + ')';
+  byId('form-error').textContent = '';
+  refreshEstimate();
+}
+
+function refreshEstimate() {
+  const ready = chosen && amountInput.value && amountInput.validity.valid;
+  byId('save-menu').disabled = !ready;
+  byId('form-total').textContent = ready
+    ? '담을 양 기준 ' + number(energy(chosen.kcal, amountInput.valueAsNumber / chosen.basisAmount)) + ' kcal'
+    : '';
 }
 
 function openEditor(meal, origin, item) {
   trigger = origin;
   editing = { meal, date: dateKey(selected), id: item?.id };
-  activeKind = item?.kind ?? 'ko';
-  byId('editor-title').textContent = item ? '메뉴 수정' : '메뉴 추가';
+  chosen = undefined;
+  searchKind = 'all';
+  queryInput.value = '';
+  amountInput.disabled = true;
+  kindInput.disabled = true;
+  byId('selection').hidden = true;
+  byId('editor-title').textContent = item ? '식단 메뉴 수정' : '음식 검색';
   byId('editor-date').textContent = dayLabel(selected) + ' · ' + mealNames[meal];
+  byId('save-menu').textContent = item ? '변경사항 저장' : '식단에 담기';
   byId('remove').hidden = !item;
   byId('remove').textContent = '메뉴 삭제';
   byId('remove').dataset.confirm = 'false';
   byId('form-error').textContent = '';
-  nameInput.value = item?.name ?? '';
-  kcalInput.value = item?.kcal ?? '';
-  servingsInput.value = item?.servings ?? 1;
-  showPresets();
+  if (item) {
+    selectFood({
+      name: item.name, kind: item.kind, kcal: item.kcal,
+      basisAmount: item.basisAmount ?? 1, unit: item.unit ?? '인분'
+    }, item.amount ?? item.servings, item.kind);
+  }
   refreshEstimate();
   editor.showModal();
+  if (foodCatalog) renderSearch();
+  else loadCatalog();
 }
+
+function saveFromEditor(event) {
+  event.preventDefault();
+  if (!chosen || !amountInput.validity.valid) return;
+  const amount = amountInput.valueAsNumber;
+  save({
+    ...editing, id: editing.id ?? crypto.randomUUID(), kind: kindInput.value,
+    name: chosen.name, kcal: chosen.kcal, servings: amount / chosen.basisAmount,
+    amount, basisAmount: chosen.basisAmount, unit: chosen.unit
+  });
+}
+
+queryInput.addEventListener('input', renderSearch);
+queryInput.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault();
+    results.querySelector('button')?.focus();
+  }
+});
+byId('retry').addEventListener('click', loadCatalog);
+byId('categories').addEventListener('click', event => {
+  const button = event.target.closest('[data-kind]');
+  if (!button) return;
+  searchKind = button.dataset.kind;
+  renderSearch();
+});
+amountInput.addEventListener('input', refreshEstimate);
+form.addEventListener('submit', saveFromEditor);
 
 function save(item) {
   try {
@@ -496,26 +637,6 @@ byId('periods').addEventListener('click', event => {
   period = button.dataset.period;
   updatePressed(byId('periods'), 'period', period);
   renderSummary();
-});
-byId('categories').addEventListener('click', event => {
-  const button = event.target.closest('[data-kind]');
-  if (!button) return;
-  activeKind = button.dataset.kind;
-  showPresets();
-});
-form.addEventListener('input', refreshEstimate);
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const name = nameInput.value.trim();
-  if (!name) {
-    byId('form-error').textContent = '메뉴 이름을 입력해 주세요.';
-    nameInput.focus();
-    return;
-  }
-  save({
-    ...editing, id: editing.id ?? crypto.randomUUID(),
-    kind: activeKind, name, kcal: kcalInput.valueAsNumber, servings: servingsInput.valueAsNumber
-  });
 });
 byId('remove').addEventListener('click', () => {
   const remove = byId('remove');
