@@ -448,6 +448,8 @@ function openEditor(meal, origin, item) {
   byId('editor-title').textContent = item ? '메뉴 수정' : '메뉴 추가';
   byId('editor-date').textContent = dayLabel(selected) + ' · ' + mealNames[meal];
   byId('remove').hidden = !item;
+  byId('remove').textContent = '메뉴 삭제';
+  byId('remove').dataset.confirm = 'false';
   byId('form-error').textContent = '';
   nameInput.value = item?.name ?? '';
   kcalInput.value = item?.kcal ?? '';
@@ -514,7 +516,14 @@ form.addEventListener('submit', event => {
   });
 });
 byId('remove').addEventListener('click', () => {
-  if (window.confirm('이 메뉴를 식단에서 삭제할까요?')) save(null);
+  const remove = byId('remove');
+  if (remove.dataset.confirm === 'true') {
+    save(null);
+    return;
+  }
+  remove.dataset.confirm = 'true';
+  remove.textContent = '삭제 확인';
+  byId('form-error').textContent = '이 메뉴를 지우려면 삭제 확인을 눌러 주세요.';
 });
 byId('close').addEventListener('click', () => editor.close());
 byId('cancel').addEventListener('click', () => editor.close());
